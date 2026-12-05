@@ -1,0 +1,588 @@
+\documentclass[12pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+
+% Idioma y tipografía
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage{mathptmx}
+
+% Formato del documento
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{amsmath,amssymb}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{csquotes}
+\usepackage[most]{tcolorbox}
+\usepackage[backend=biber,style=apa,citestyle=authoryear,language=spanish]{biblatex}
+\DeclareLanguageMapping{spanish}{spanish-apa}
+\addbibresource{../bib/bibliography.bib}
+
+% Hora actual para el documento
+\usepackage[useregional]{datetime2}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1\baselineskip}
+\setlist{itemsep=0.5\baselineskip}
+\hypersetup{hidelinks}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Arquitectura de computadores, sistemas operativos e IOT}
+\fancyhead[R]{\thepage}
+\setlength{\headheight}{15pt}
+\renewcommand{\headrulewidth}{0.5pt}
+
+% ------------------------------------------------------------------
+% CARPETA DE IMÁGENES: cambia SOLO esta línea si la ruta no coincide.
+% Debe terminar en "/". Ejemplos: ../images/   images/   ./
+% ------------------------------------------------------------------
+\newcommand{\imgdir}{../images/}
+
+% \ejimg{nombre-sin-extension}{leyenda}{etiqueta}
+\newcommand{\ejimg}[3]{%
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.80\textwidth,height=0.40\textheight,keepaspectratio]{\imgdir#1.png}
+        \caption{#2}
+        \label{#3}
+    \end{figure}
+}
+
+% Caja para fórmulas de Excel
+\newtcolorbox{formula}{%
+    enhanced, breakable, sharp corners=south,
+    colback=black!4, colframe=black!60, boxrule=0.4pt,
+    borderline west={2.5pt}{0pt}{black!70},
+    left=8pt, right=8pt, top=5pt, bottom=5pt,
+    before skip=4pt, after skip=4pt,
+    before upper=\shorthandoff{"},
+    fontupper=\ttfamily\small\raggedright\setlength{\parskip}{0.3\baselineskip}
+}
+
+% Datos de la actividad de transferencia (edítalos aquí)
+\newcommand{\temaelegido}{1. El Viaje Integral del Dato: De los Sensores IoT a los Núcleos de la GPU.}
+\newcommand{\nombregrupo}{Los 4 Pendejos}
+\newcommand{\enlacetema}{https://gamma.app/docs/El-viaje-integral-del-dato-5451i0hoeh3fs66}
+
+\begin{document}
+
+\pagenumbering{roman}
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\vspace*{0.8in}
+
+Servicio Nacional de Aprendizaje\\
+SENA\\
+Proceso de Gestión de Formación Profesional Integral
+
+\vfill
+
+{\Large\textbf{Solución de la Guía de Aprendizaje No. 1}}\\[1.5\baselineskip]
+Arquitectura de computadores, sistemas operativos e IOT
+
+\vfill
+
+Autor: Diego Esteban González Urrea\\
+Ficha: 3533558\\
+Unidad de Competencia: Utilizar herramientas informáticas de acuerdo con las necesidades de manejo de la información\\
+Docente: Ing. Nathalia Martinez Vargas
+
+\vfill
+
+Procesamiento de Datos para Modelos de Inteligencia Artificial\\
+Trimestre II\\
+Centro de Materiales y Ensayos
+
+\vfill
+
+Fecha de Maxima de Entrega: 04 de Diciembre del 2026, 11:59 p.m.\\
+Fecha de Entrega de la Actividad: 04 de Diciembre del 2026, 10:30 p.m.\\
+Bogotá D.C.
+\end{titlepage}
+
+
+\tableofcontents
+\clearpage
+\listoffigures
+\clearpage
+
+\pagenumbering{arabic}
+
+\section{Presentación}
+
+La informática moderna se sustenta en la interacción precisa entre la arquitectura de hardware, el software de sistema y la integridad de los datos que se procesan. Esta guía integra los fundamentos técnicos esenciales para comprender cómo operan y se gestionan los entornos de cómputo actuales. \\
+Abarca la confiabilidad y validación de datos en sistemas críticos, el papel del sistema operativo y el kernel, la jerarquía de memoria y el cómputo paralelo en infraestructuras que van desde dispositivos IoT hasta aceleradores (GPU/TPU) en centros de datos. \\
+Para articular la teoría con la práctica, el desarrollo combina el análisis de fallos computacionales reales, la conceptualización de arquitecturas y ciberseguridad, y el procesamiento cuantitativo de conjuntos de datos en Excel para evaluar métricas clave de infraestructura como rendimiento, consumo energético, temperatura, costos y ciclo de vida del hardware.
+
+\section{Actividades}
+
+\subsection{Actividades de reflexión inicial}
+
+\begin{enumerate}
+    % Pregunta 1
+    \item ¿Qué lecciones deja el caso de estudio para la arquitectura de cualquier sistema de software o hardware? \par
+    % Respuesta Pregunta 1
+    \textit{Que se tiene que elegir que puntos de fallo se tienen en cuenta al tomar decisiones, mas cuando se tienen que contrastar varias, fuentes. En este caso fue ineptitud y conocimiento de los propios diseñadores e ingenieros de la compañía Boeing Company, por ahorrarse mucho dinero en tiempo de certificaciones al desarrollar una nueva versión del avión, sin pasar por 1 nuevo desarrollo, entrenamiento de pilotos, etc. \cite{drew2025boeing}}
+
+    % Pregunta 2
+    \item ¿De qué manera la competencia en el mercado y los plazos ajustados pueden comprometer los procesos de certificación, pruebas y auditoría, y cómo deberían fortalecerse los controles independientes para evitar que la rentabilidad prime sobre la seguridad?\par
+    % Respuesta Pregunta 2
+    \textit{De manera muy mala, el caos visto del Boeing 737 MAX, es el claro ejemplo de esto, por presiones de competencia del mercado del Aribus320neo,que ofrecía 1 reducción del combustible utilizado del 10-15\% en el mismo trayecto. También la presión de realizar 1 mejor modelo en menos tiempo afecto en utilizar 1 modelo de avión de hace 60 años al momento de diseñarlo que tuvieron que afectar la estructura original de los motores afectando el tren de aterrizaje. Y lo que mas afecta para no modificar y no tener que reentrenar a pilotos de vuelo para poner a funcionar mas rapidamente 1 avión, fue la solucion con el \textbf{MCAS}, que dependia de 1 solo sensor para tomar la decision. Mas sin embargo también la preocupación de las implicaciones de las auditorias que se le realizaron a este mismo avion ya que el propio equipo tecnico que realizo la auditoria fue la propia \textbf{Boeing Company}, sin dejar a las autoridades correspondientes 1 revision transparente.}
+
+    % Pregunta 3
+    \item El software no falló por un error de sintaxis, sino porque ejecutó su lógica sobre una lectura errónea; ¿qué mecanismos de validación y detección de datos atípicos deberían exigirse antes de que un sistema automatizado tome decisiones irreversibles?\par
+    % Respuesta Pregunta 3
+    \textit{Se debería exigir cruzar y corroborar fuentes, aplicando la lógica del \textbf{Filtro de Kalman}: ningún dato de un solo sensor debe tomarse como absoluto, sino ponderarse contra una predicción del modelo y contra lecturas redundantes, buscando un punto de equilibrio antes de actuar.
+    El caso del \textbf{Boeing 737 MAX} lo ilustra:
+    MCAS dependía de \textbf{un solo} sensor de ángulo de ataque, sin cruzar su lectura con el segundo. Cuando ese sensor reportó un valor erróneo, el sistema forzó el morro hacia abajo de forma repetida e irreversible. En términos del KF, la ``ganancia'' era fija en 1: confianza total ciega en el sensor, sin predicción del modelo con la que comparar ni umbral de desconfianza.}
+
+    % Pregunta 4
+    \item ¿Hasta qué punto debe un sistema automatizado tener la capacidad de anular las decisiones de un operador humano experto? \par
+    % Respuesta Pregunta 4
+    \textit{En ningún punto la decisión humana debería de ser anulada en cualquier contexto, pues 1 error de la automatización o predicción realizada por cualquier Software o Modelo de I.A., puede costar vidas humanas, consecuencias medioambientales o de cualquier consecuencia física que puede afectarnos directa o indirectamente al entorno en el que estamos. Más si la decisión no esta tomada con 1 buena lectura o \% de confianza a los datos, pero para apoyar el labor humano no para remplazarlo o tomar decisiones tan criticas.}
+\end{enumerate}
+
+\subsection{Actividades de contextualización e identificación de conocimientos}
+\subsubsection*{Preguntas de Selección Múltiple}
+
+\textbf{Instrucción:} Responda las siguientes preguntas de selección múltiple y justifique su respuesta:
+
+\begin{enumerate}
+    \item ¿De qué manera la ``abstracción'' proporcionada por un sistema operativo facilita el desarrollo y ejecución de aplicaciones de software?
+
+    \noindent\begin{tabular}{p{0.8cm} p{0.6cm} p{10cm}}
+        \textbf{[ ]} & A. & Sustituye la multitarea mediante la automatización de tarjetas perforadas en lotes únicos. \\
+        \textbf{[ ]} & B. & Elimina la necesidad de utilizar un núcleo o kernel para comunicarse con los componentes físicos. \\
+        \textbf{[ ]} & C. & Otorga control absoluto e inmediato al usuario sobre los registros físicos del procesador. \\
+        \textbf{[X]} & D. & Oculta la complejidad técnica del hardware para ofrecer una interfaz de servicios simplificada a las aplicaciones.
+    \end{tabular}
+
+    \vspace{0.5cm}
+    \textbf{Justificación:}
+    La mejor analogía para responder esta justificación, es 1 carpintero, cerrajero, constructor, no tiene que saber como se construyeron sus herramientas, ni controlar todo sobre esta, si no que sabe usarla en sus casos de uso para solucionar sencillamente su oficio de forma perspectiva. Igual que 1 programador solo utiliza 1 lenguaje de alto nivel para programar, diseñar, y poner en producción 1 sistema. Sin tener que manejar todo del sistema operativo donde se va a desplegar la aplicación. Pues no es su enfoque.
+    \vspace{0.5cm}
+
+    \item ¿Cuál de las siguientes responsabilidades corresponde directamente al Núcleo (Kernel) como corazón del sistema operativo?
+
+    \vspace{0.5cm}
+    \noindent\begin{tabular}{p{0.8cm} p{0.6cm} p{10cm}}
+        \textbf{[X]} & A. & El aislamiento de procesos críticos del usuario y el control prioritario de la CPU y la memoria. \\
+        \textbf{[ ]} & B. & La gestión exclusiva de la estética comercial de las aplicaciones web. \\
+        \textbf{[ ]} & C. & El diseño de íconos y la disposición de ventanas en la interfaz gráfica. \\
+        \textbf{[ ]} & D. & El análisis de volumen y velocidad en grandes conjuntos de Big Data.
+    \end{tabular}
+
+    \vspace{0.5cm}
+    \textbf{Justificación:}
+    El Kernel es lo más básico y como el pasillo de acceso o clave maestra que puede modificar todo 1 equipo de computo, por eso se restringe el acceso al usuario, y hasta para algunos programas toca confirmarlo directamente desde el equipo físico o construir 1 equipo digital diseñado para que el programa escrito por humanos tenga acceso al Kernel, pues es todos los sistemas básicos y el control de las partes físicas con el Software escrito pues traduce a lenguaje maquina y indica que acciones realizar desde la programación al Hardware.
+    \vspace{0.5cm}
+
+    \item Durante la década de 1970, la introducción de UNIX marcó un cambio significativo frente al procesamiento por lotes de los años 1950. ¿Cuál fue la innovación clave en la gestión de trabajo en esa época?
+
+    \vspace{0.5cm}
+    \noindent\begin{tabular}{p{0.8cm} p{0.6cm} p{10cm}}
+        \textbf{[ ]} & A. & El despliegue global de interfaces gráficas basadas en ventanas y menús interactivos. \\
+        \textbf{[ ]} & B. & La integración de microcontroladores ultraligeros diseñados para redes de sensores domésticos. \\
+        \textbf{[X]} & C. & La implementación del tiempo compartido, facilitando la multitarea y el acceso simultáneo de múltiples usuarios. \\
+        \textbf{[ ]} & D. & La consolidación de tarjetas perforadas que ejecutaban únicamente una tarea a la vez.
+    \end{tabular}
+
+    \vspace{0.5cm}
+    \textbf{Justificación:}
+    Este fue 1 gran cambio tecnológico pues se basa que múltiples procesos o en 1 analogía sencilla alguien realice tareas en 1 apartamento a arreglar mientras otros técnicos, o supervisores revisan el estado del apartamento, solo al momento de que 2 técnicos (procesos) requiere arreglar o visualizar la misma parte del apartamento, se toman turnos dependiendo del que llego primero para que haya 1 orden no que 2 proceso puedan editar lo mismo al mismo tiempo, pues no seria 1 dato o parametro consistente en el tiempo.
+    \vspace{0.5cm}
+
+    \item Un administrador de sistemas requiere ejecutar tareas de configuración con la máxima velocidad de ejecución y control directo mediante texto, asumiendo una curva de aprendizaje alta. ¿Qué tipo de interfaz es la adecuada para este perfil?
+
+    \vspace{0.5cm}
+    \noindent\begin{tabular}{p{0.8cm} p{0.6cm} p{10cm}}
+        \textbf{[ ]} & A. & Interfaz de Tiempo Real. \\
+        \textbf{[ ]} & B. & GUI (Interfaz Gráfica de Usuario). \\
+        \textbf{[X]} & C. & CLI (Interfaz de Línea de Comandos). \\
+        \textbf{[ ]} & D. & Sistema Distribuido.
+    \end{tabular}
+
+    \vspace{0.5cm}
+    \textbf{Justificación:}
+    Esta interfaz es la mejor para realizar configuraciónes de manera sencillo pues el procesamiento de texto plano es más sencillo para 1 configuración pues no como en 1 interfaz grafica, se tiene que procesar varios parametros visuales para que se vea correctamente. Aparte que es el mas bajo nivel en el que 1 se puede comunicar con 1 sistema por la linea de comandos ya que no hay ningun otro nivel para interactuar
+    \vspace{0.5cm}
+
+    \item En un entorno industrial o médico donde un retraso en la respuesta puede acarrear fallas catastróficas, se exige un sistema que garantice tiempos de respuesta en milisegundos. ¿Qué arquitectura especializada de sistema operativo responde a este requerimiento?
+
+    \vspace{0.5cm}
+    \noindent\begin{tabular}{p{0.8cm} p{0.6cm} p{10cm}}
+        \textbf{[ ]} & A. & Sistemas por Lotes. \\
+        \textbf{[X]} & B. & Sistemas de Tiempo Real. \\
+        \textbf{[ ]} & C. & Sistemas Distribuidos. \\
+        \textbf{[ ]} & D. & Sistemas Gráficos Personales.
+    \end{tabular}
+
+    \vspace{0.5cm}
+    \textbf{Justificación:}
+    Porque los sistemas de tiempo real están diseñados para responder rápidamente a los eventos y procesar información dentro de tiempos establecidos. Esto permite evitar retrasos y garantizar un funcionamiento seguro en situaciones donde cada milisegundo es importante.
+    \vspace{0.5cm}
+
+    \item Dentro del ecosistema actual de sistemas operativos, ¿cuál destaca por su poder y predominio en el entorno de servidores?
+
+    \vspace{0.5cm}
+    \noindent\begin{tabular}{p{0.8cm} p{0.6cm} p{10cm}}
+        \textbf{[X]} & A. & Linux. \\
+        \textbf{[ ]} & B. & macOS. \\
+        \textbf{[ ]} & C. & Android / iOS. \\
+        \textbf{[ ]} & D. & Windows.
+    \end{tabular}
+
+    \vspace{0.5cm}
+    \textbf{Justificación:}
+    Linux tiene 1 filosofía de desarrollo de Código Abierto para poder impulsar la innovación tecnología y elementos de colaboración en proyectos de mantenimiento para la tecnología, es 1 gran sistema que aprender por sus muchísimas versiones para el desarrollo tecnológico, pero muy lejos de ser el más importante a nivel comercial para tener presencia en usuarios comunes.
+    \vspace{0.5cm}
+
+    \item ¿Cuál es la definición fundamental de Internet de las Cosas (IoT)?
+
+    \vspace{0.5cm}
+    \noindent\begin{tabular}{p{0.8cm} p{0.6cm} p{10cm}}
+        \textbf{[ ]} & A. & Un estándar de sistema operativo enfocado en el diseño de interfaces de usuario táctiles. \\
+        \textbf{[X]} & B. & Una red de objetos físicos integrados con sensores, software y conectividad que recopilan y comparten datos. \\
+        \textbf{[ ]} & C. & Un método exclusivo para ejecutar programas mediante tarjetas perforadas de forma secuencial. \\
+        \textbf{[ ]} & D. & Una arquitectura de procesamiento centralizado que prescinde del uso de sensores externos.
+    \end{tabular}
+
+    \vspace{0.5cm}
+    \textbf{Justificación:}
+    Cuando se creo el IoT se pensaba en la idea de dispositivos que miden cualquier sensación física para tener 1 trazabilidad, escalando hasta que nuestros dispositivos cotidianos como el microondas, horno, lavadora, nevera, etc. Que envían datos dependiendo del uso para segmentar a algún cliente. Pero es 1 forma poderosa del internet tener dispositivos conectados que no son para el uso humano en sus circuitos y utilización, si no 1 dispositivo que alimenta alguna aplicación o base de datos de los fabircantes.
+    \vspace{0.5cm}
+
+    \item Dentro de la infraestructura tecnológica que posibilita el funcionamiento de IoT, ¿cuáles son los componentes encargados de capturar datos del mundo físico y realizar acciones mecánicas o físicas en respuesta?
+
+    \vspace{0.5cm}
+    \noindent\begin{tabular}{p{0.8cm} p{0.6cm} p{10cm}}
+        \textbf{[ ]} & A. & Interfaces gráficas GUI. \\
+        \textbf{[ ]} & B. & Líneas de comandos CLI. \\
+        \textbf{[X]} & C. & Sensores y actuadores. \\
+        \textbf{[ ]} & D. & Sistemas de procesamiento por lotes.
+    \end{tabular}
+
+    \vspace{0.5cm}
+    \textbf{Justificación:}
+    Los sensores y actuadores son lo más útil al utilizar el IoT, para medir algún problema en 1 fabrica, o la propia impresión en 3D incluye la toma de fotografías o medición del fill al momento de imprimir para representar el proceso. O 1 actuador como en las fabricas de alimentación para clasificar los alimentos en buen estado con los maduros (sin crecer) o en 1 estado no deseado para la fabricación de los productos, que separa los productos de la linea de la fabrica por medio de cámaras o otros sensores y que toma la decisión actuando y dejándolos por fuera.
+    \vspace{0.5cm}
+
+    \item Una planta logística requiere supervisar de manera continua la ubicación de mercancías y gestionar las rutas de sus montacargas dentro de las instalaciones. ¿Qué aplicación práctica de IoT responde directamente a esta necesidad?
+
+    \vspace{0.5cm}
+    \noindent\begin{tabular}{p{0.8cm} p{0.6cm} p{10cm}}
+        \textbf{[ ]} & A. & Aislamiento de procesos críticos de usuario en computadoras personales. \\
+        \textbf{[X]} & B. & Seguimiento de inventario y envíos en almacenes. \\
+        \textbf{[ ]} & C. & Monitoreo de condiciones ambientales en granjas agrícolas. \\
+        \textbf{[ ]} & D. & Gestión de patrones de tráfico con vehículos inteligentes en carreteras urbanas.
+    \end{tabular}
+
+    \vspace{0.5cm}
+    \textbf{Justificación:} Es útil tener el seguimiento de paquetes y mercancías por medio del registro de las rutas de entrega de la logística de la empresa y asociando paquetes cuando la carga queda confirmada que llego a 1 lugar sin ningún imprevisto, siendo 1 sistema con gran trazabilidad, pero también 1 cantidad de inserción de datos grande para la base de datos.
+    \vspace{0.5cm}
+
+    \item De acuerdo con la línea de tiempo histórica del desarrollo de Internet de las Cosas (IoT), ¿en qué año se acuñó formalmente el término ``IoT'' por primera vez (``IoT is Coined for the First Time'')?
+
+    \vspace{0.5cm}
+    \noindent\begin{tabular}{p{0.8cm} p{0.6cm} p{10cm}}
+        \textbf{[ ]} & A. & 1974 \\
+        \textbf{[ ]} & B. & 2016 \\
+        \textbf{[ ]} & C. & 1990 \\
+        \textbf{[X]} & D. & 1999
+    \end{tabular}
+
+    \vspace{0.5cm}
+    \textbf{Justificación:} Este fue el año de la formailizacion y primera mencion del termino por Kevin Ashton, investigador del Auto-ID Center del MIT, durante una presentación para Procter \& Gamble sobre el uso de etiquetas RFID.
+    \vspace{0.5cm}
+\end{enumerate}
+
+\subsection{Actividades de apropiación}
+
+Para el desarrollo de esta actividad se utilizaron los dos conjuntos de datos
+proporcionados en la guía, correspondientes a los equipos de un centro de datos.
+Mediante Microsoft Excel se realizaron operaciones, cálculos y funciones de
+texto, búsqueda, estadísticas y fechas para analizar las características
+técnicas y económicas de la infraestructura.
+
+A continuación, se presenta cada ejercicio con su respectiva fórmula o función
+utilizada y la evidencia gráfica del resultado obtenido en Excel: primero la
+\textit{data} sobre la que se trabajó y luego la \textit{función} aplicada.
+
+\begin{enumerate}
+    % ---------------------------------------------------------- 1
+    \item \textbf{Consumo eléctrico máximo del centro de datos}
+
+    Se calculó el consumo eléctrico máximo suponiendo que todos los equipos
+    funcionan al 100\% de su capacidad. Este resultado permite estimar
+    la capacidad necesaria de las baterías de emergencia.\par
+    \textbf{Fórmula utilizada:}
+    \begin{formula}
+        =SUMA([Consumo\_Watts])
+    \end{formula}
+    \textbf{Resultado obtenido:} 73000 W (73 kW)
+
+    \ejimg{exercise_1_data_1}{Ejercicio 1: datos de consumo eléctrico.}{fig:ex1_data}
+    \ejimg{exercise_1_func_1}{Ejercicio 1: cálculo del consumo eléctrico máximo.}{fig:ex1_func}
+
+    % ---------------------------------------------------------- 2
+    \item \textbf{Identificación del servidor que genera más calor}
+
+    Se identificó el servidor con la temperatura de operación más alta, determinando su posible ubicación en la parte inferior del rack para facilitar la gestión térmica de los equipos.
+
+    \textbf{Fórmula utilizada:}
+    \begin{formula}
+        =UNIRCADENAS(", ";VERDADERO;\allowbreak FILTRAR([ID\_Equipo];\allowbreak [Temp\_Promedio\_C\_EJ2]=MAX([Temp\_Promedio\_C\_EJ2]);))
+    \end{formula}
+    \textbf{Resultado obtenido:} Se obtuvo la lista ``Servidor-AI-01, Servidor-AI-02, Servidor-AI-03, Servidor-AI-04'', que indica los servidores que están en el máximo de la temperatura promedio de uso.
+
+    \ejimg{exercise_2_data_1}{Ejercicio 2: datos de temperatura promedio.}{fig:ex2_data}
+    \ejimg{exercise_2_func_1}{Ejercicio 2: identificación de los servidores con mayor temperatura.}{fig:ex2_func}
+
+    % ---------------------------------------------------------- 3
+    \item \textbf{Generación de etiquetas de identificación}
+
+    Se creó una columna que combina el ID del equipo y el rol que desempeña,
+    separados por dos puntos, facilitando la identificación de cada dispositivo.
+
+    \textbf{Fórmula utilizada:}
+    \begin{formula}
+        =CONCAT([@[ID\_Equipo\_EJ13]]; ": ";\allowbreak [@[Rol\_del\_Nodo]])
+    \end{formula}
+    \textbf{Resultado obtenido:} Se crea 1 índice compuesto concatenando el ID\_Equipo y el Rol del Nodo. Así para todos los registros.
+
+    \ejimg{exercise_3_data_1}{Ejercicio 3: datos de equipos y roles.}{fig:ex3_data}
+    \ejimg{exercise_3_func_1}{Ejercicio 3: generación de etiquetas de los equipos.}{fig:ex3_func}
+
+    % ---------------------------------------------------------- 4
+    \item \textbf{Precio promedio de los equipos}
+
+    Se calculó el precio promedio de los equipos de los conjuntos de datos,
+    con el propósito de estimar el presupuesto necesario para adquirir
+    un servidor adicional.
+
+    \textbf{Fórmula utilizada:}
+    \begin{formula}
+        =PROMEDIO([Precio\_Total\_USD\_EJ4])
+    \end{formula}
+    \textbf{Resultado obtenido:} 45220 USD en promedio para la compra de algún servidor de los que ya se compraron.
+
+    \ejimg{exercise_4_data_1}{Ejercicio 4: datos de precios del hardware.}{fig:ex4_data}
+    \ejimg{exercise_4_func_1}{Ejercicio 4: cálculo del precio promedio del hardware.}{fig:ex4_func}
+
+    % ---------------------------------------------------------- 5
+    \item \textbf{Diferencia de precios entre equipos}
+
+    Se determinó la diferencia entre el servidor de mayor precio y la
+    workstation de menor precio, permitiendo comparar los costos de
+    adquisición de ambos tipos de equipos.
+
+    \textbf{Fórmula utilizada:}
+    \begin{formula}
+        =MAX([Precio\_Total\_USD\_EJ5])-MIN([Precio\_Total\_USD\_EJ5])
+    \end{formula}
+    \textbf{Resultado obtenido:} 277900 USD de diferencia de precio entre el equipo más barato y el más caro.
+
+    \ejimg{exercise_5_data_1}{Ejercicio 5: datos de precios por tipo de equipo.}{fig:ex5_data}
+    \ejimg{exercise_5_func_1}{Ejercicio 5: diferencia de precios entre servidor y workstation.}{fig:ex5_func}
+
+    % ---------------------------------------------------------- 6
+    \item \textbf{Cálculo de la depreciación mensual}
+
+    Se calculó la depreciación mensual de cada servidor dividiendo su precio
+    entre los meses de vida útil. Para ello, se agregó una columna denominada
+    \textit{Depreciación Mensual}, que divide el precio del servidor por la cantidad de meses de vida útil que se registró.
+
+    \textbf{Fórmula utilizada:}
+    \begin{formula}
+        =[@[Precio\_Total\_USD\_EJ5]]/[@[Meses\_Vida\_Util]]
+    \end{formula}
+    \textbf{Resultado obtenido:} Se calcula la depreciación mensual de cada equipo de cómputo.
+
+    \ejimg{exercise_6_data_1}{Ejercicio 6: datos de precio y vida útil.}{fig:ex6_data}
+    \ejimg{exercise_6_func_1}{Ejercicio 6: cálculo de la depreciación mensual.}{fig:ex6_func}
+
+    % ---------------------------------------------------------- 7
+    \item \textbf{Consumo de energía en kilovatios-hora}
+
+    Se calculó el consumo energético de los equipos en kilovatios-hora (kWh), multiplicando la potencia en watts por las horas de uso y dividiendo el resultado entre 1000. Este cálculo permite proyectar el consumo eléctrico y estimar el valor de la factura de energía.
+
+    \textbf{Fórmulas utilizadas:}
+    \begin{formula}
+        =([@[Consumo\_Watts]]*[@[Horas\_Uso\_Dia]])/1000
+    \end{formula}
+    \begin{formula}
+        =SUMA([Consumo\_Mensual])
+    \end{formula}
+    \textbf{Resultado obtenido:} Se calcula el consumo individual de todos los dispositivos y luego se suman para saber el precio de la factura eléctrica.
+
+    \ejimg{exercise_7_data_1}{Ejercicio 7: datos de consumo y horas de uso (parte 1).}{fig:ex7_data_1}
+    \ejimg{exercise_7_data_2}{Ejercicio 7: datos de consumo y horas de uso (parte 2).}{fig:ex7_data_2}
+    \ejimg{exercise_7_func_1}{Ejercicio 7: cálculo del consumo energético individual.}{fig:ex7_func_1}
+    \ejimg{exercise_7_func_2}{Ejercicio 7: suma del consumo energético en kWh.}{fig:ex7_func_2}
+
+    % ---------------------------------------------------------- 8
+    \item \textbf{Conversión de identificadores a minúsculas}
+
+    Se creó una columna adicional para convertir completamente los valores
+    de la columna \textit{ID Equipo} a letras minúsculas, manteniendo
+    la identificación de cada registro.
+
+    \textbf{Fórmula utilizada:}
+    \begin{formula}
+        =MINUSC([@[ID\_Equipo\_EJ13]])
+    \end{formula}
+    \textbf{Resultado obtenido:} Se modifica el ID\_Equipo a minúsculas. Así para todos los registros.
+
+    \ejimg{exercise_8_data_1}{Ejercicio 8: datos de identificadores de equipos.}{fig:ex8_data}
+    \ejimg{exercise_8_func_1}{Ejercicio 8: conversión de los identificadores a minúsculas.}{fig:ex8_func}
+
+    % ---------------------------------------------------------- 9
+    \item \textbf{Valor total del hardware con temperaturas superiores a 75 °C}
+
+    Se calculó el valor total de los equipos que operan a temperaturas
+    superiores a 75 °C, con el objetivo de estimar la inversión necesaria
+    en soluciones de refrigeración líquida.
+
+    \textbf{Fórmula utilizada:}
+    \begin{formula}
+        =SUMAR.SI.CONJUNTO([Precio\_Total\_USD];\allowbreak [Temp\_Promedio\_C\_EJ2];">75")
+    \end{formula}
+    \textbf{Resultado obtenido:} Se obtiene el valor total de los equipos que operan a temperaturas superiores a 75 °C, para estimar la inversión necesaria en soluciones de refrigeración líquida.
+
+    \ejimg{exercise_9_data_1}{Ejercicio 9: datos de temperatura y precio.}{fig:ex9_data}
+    \ejimg{exercise_9_func_1}{Ejercicio 9: valor total del hardware con temperaturas superiores a 75 °C.}{fig:ex9_func}
+
+    % ---------------------------------------------------------- 10
+    \item \textbf{Velocidad de red promedio de los equipos Data Lake}
+
+    Se calculó la velocidad de red promedio de los equipos destinados
+    al rol \textit{Data Lake}, utilizando los registros correspondientes
+    a dicha categoría.
+
+    \textbf{Fórmula utilizada:}
+    \begin{formula}
+        =PROMEDIO.SI([Rol\_del\_Nodo];"*Data Lake*";\allowbreak [Gbps\_Red])
+    \end{formula}
+    \textbf{Resultado obtenido:} Se obtiene el promedio de la velocidad de red de los servidores que se utilizan para Data Lake.
+
+    \ejimg{exercise_10_data_1}{Ejercicio 10: datos de roles y velocidad de red.}{fig:ex10_data}
+    \ejimg{exercise_10_func_1}{Ejercicio 10: velocidad de red promedio de los equipos Data Lake.}{fig:ex10_func}
+
+    % ---------------------------------------------------------- 11
+    \item \textbf{Conteo de equipos de red y seguridad}
+
+    Se contabilizaron los equipos cuyo identificador contiene la palabra
+    \textit{Net}, independientemente del modelo, para determinar la cantidad
+    de dispositivos relacionados con redes y seguridad.
+
+    \textbf{Fórmula utilizada:}
+    \begin{formula}
+        =CONTAR.SI([ID\_Equipo\_EJ11];"*Net*")
+    \end{formula}
+    \textbf{Resultado obtenido:} Se cuenta que existen 2 equipos dedicados a la seguridad y red.
+
+    \ejimg{exercise_11_data_1}{Ejercicio 11: datos de identificadores de equipos.}{fig:ex11_data}
+    \ejimg{exercise_11_func_1}{Ejercicio 11: conteo de equipos de red y seguridad.}{fig:ex11_func}
+
+    % ---------------------------------------------------------- 12
+    \item \textbf{Clasificación de servidores según su vida útil}
+
+    Se clasificaron los servidores mediante una condición lógica:
+    aquellos con una vida útil menor o igual a 48 meses se identificaron
+    como \textit{Renovación Urgente}, mientras que los que superan
+    este periodo se clasificaron como \textit{Operación Larga}.
+
+    \textbf{Fórmula utilizada:}
+    \begin{formula}
+        =SI([@[Meses\_Vida\_Util]]<=48;\allowbreak "RENOVACION URGENTE";\allowbreak "OPERACIÓN LARGA")
+    \end{formula}
+    \textbf{Resultado obtenido:} Se clasifican los equipos de cómputo según su vida útil: ``RENOVACION URGENTE'' si \texttt{Meses\_Vida\_Util} es menor o igual a 48, y de lo contrario ``OPERACIÓN LARGA''.
+
+    \ejimg{exercise_12_data_1}{Ejercicio 12: datos de vida útil de los equipos.}{fig:ex12_data}
+    \ejimg{exercise_12_func_1}{Ejercicio 12: clasificación de servidores según su vida útil.}{fig:ex12_func}
+
+    % ---------------------------------------------------------- 13
+    \item \textbf{Identificación del equipo con el precio máximo}
+
+    Se identificó el ID del equipo que presenta el precio más alto dentro
+    del centro de datos, relacionando el valor máximo con su respectivo
+    identificador.
+
+    \textbf{Fórmula utilizada:}
+    \begin{formula}
+        =BUSCARX(MAX([Precio\_Total\_USD]);\allowbreak [Precio\_Total\_USD];\allowbreak [ID\_Equipo];"NO HAY";0;1)
+    \end{formula}
+    \textbf{Resultado obtenido:} Se obtuvo el ID\_Equipo del equipo de cómputo de mayor precio, el cual es ``Servidor-AI-01''. Aunque, considerando los datos, todos los Servidor-AI-0N (del 1 al 4) tienen el mismo precio de 280000 USD, por lo que se podrían seleccionar como los equipos más caros.
+
+    \ejimg{exercise_13_data_1}{Ejercicio 13: datos de precios por equipo.}{fig:ex13_data}
+    \ejimg{exercise_13_func_1}{Ejercicio 13: identificación del equipo de mayor precio.}{fig:ex13_func}
+
+    % ---------------------------------------------------------- 14
+    \item \textbf{Costo por teraflop de capacidad de cómputo}
+
+    Se agregó una columna para calcular cuántos dólares cuesta cada
+    teraflop (TFLOP) de capacidad de cómputo, dividiendo el precio
+    de cada equipo entre su capacidad de procesamiento.
+
+    \textbf{Fórmula utilizada:}
+    \begin{formula}
+        =[@[Precio\_Total\_USD]]/[@[Rendimiento\_TFLOPS]]
+    \end{formula}
+    \textbf{Resultado obtenido:} Se calcula el costo por TFLOP de cada equipo de cómputo del Excel.
+
+    \ejimg{exercise_14_data_1}{Ejercicio 14: datos de precio y rendimiento.}{fig:ex14_data}
+    \ejimg{exercise_14_func_1}{Ejercicio 14: cálculo del costo por teraflop.}{fig:ex14_func}
+
+    % ---------------------------------------------------------- 15
+    \item \textbf{Cálculo de la fecha de baja de los equipos}
+
+    Se calculó la fecha estimada de baja de cada equipo mediante una
+    función de fechas que suma los meses de vida útil a la fecha de compra,
+    obteniendo el día, mes y año correspondientes.
+
+    \textbf{Fórmula utilizada:}
+    \begin{formula}
+        =FECHA.MES([@[Fecha\_De\_Compra]];\allowbreak [@[Meses\_Vida\_Util]])
+    \end{formula}
+    \textbf{Resultado obtenido:} Se obtuvo la fecha de baja a partir de la fecha de compra y los meses de vida útil con la función \texttt{=FECHA.MES}, que dada una fecha y una cantidad de meses devuelve una fecha concreta. Solo fue necesario ajustar el formato de la columna para que represente fechas.
+
+    \ejimg{exercise_15_data_1}{Ejercicio 15: datos de fecha de compra y vida útil.}{fig:ex15_data}
+    \ejimg{exercise_15_func_1}{Ejercicio 15: cálculo de la fecha estimada de baja de los equipos.}{fig:ex15_func}
+
+\end{enumerate}
+
+\subsection{Actividades de transferencia de conocimiento}
+
+Esta actividad se desarrolla en equipos de cuatro integrantes, quienes escogen uno de los temas propuestos en la guía (ningún equipo puede repetir el ítem seleccionado) y realizan las siguientes dos acciones:
+
+\begin{itemize}
+    \item \textbf{Presentación dinámica de 10 minutos.} Puede apoyarse en los recursos visuales o digitales que el equipo considere necesarios. Debe incluir contexto, conceptos clave, impacto en el mundo real y conclusiones, con participación equitativa de todos los integrantes. La exposición se lleva a cabo el viernes 4 de diciembre.
+    \item \textbf{Dinámica práctica} que involucre a todos los aprendices para validar lo aprendido.
+\end{itemize}
+
+
+\textbf{Solución de nuestro equipo:}
+
+\begin{formula}
+    \rmfamily\normalsize
+    \textbf{Grupo:} Los 4 Pendejos \\
+    \textbf{Integrantes:}
+        \begin{enumerate}
+            \item Alzate Orjuela Kevin Nicolas
+            \item Arrieta Cotera Alejandro Jose
+            \item Gamba Herrera Brayan Camilo
+            \item González Urrea Diego Esteban
+        \end{enumerate}
+    \textbf{Tema Escogido:} \temaelegido \\
+    \textbf{Enlace:} \url{\enlacetema}
+\end{formula}
+
+\newpage
+\nocite{*}
+\printbibliography[heading=bibintoc,title={Referencias}]
+
+\end{document}
